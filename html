@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ইসলামপুর উচ্চ বিদ্যালয়</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#222}
+header{background:#073b78;color:white;padding:20px;text-align:center}
+.logo{width:85px;height:85px;border-radius:50%;background:white;padding:5px}
+header h1{margin:10px}
+nav{background:#052b59;padding:14px;text-align:center;position:sticky;top:0}
+nav a{color:white;text-decoration:none;margin:10px;font-weight:bold}
+button{padding:10px 15px;border:0;border-radius:5px;cursor:pointer}
+.hero{height:350px;position:relative;background:#ddd}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero h2{position:absolute;top:45%;width:100%;text-align:center;color:white;background:#001d4d99;padding:15px}
+.container{max-width:1100px;margin:auto;padding:25px}
+section{margin-bottom:25px}
+.card{background:white;padding:22px;border-radius:10px;box-shadow:0 2px 10px #ddd}
+h2{color:#073b78;margin-bottom:15px}
+.notice{padding:12px;border-bottom:1px solid #ddd}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gallery img{width:100%;height:170px;object-fit:cover;border-radius:8px}
+.upload{margin:10px 0}
+footer{background:#052b59;color:white;text-align:center;padding:25px}
+@media(max-width:600px){
+nav a{display:inline-block;margin:6px;font-size:13px}
+.hero{height:230px}
+.gallery{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img class="logo" id="logo" src="logo.svg" alt="স্কুল লোগো">
+<h1 id="schoolName">ইসলামপুর উচ্চ বিদ্যালয়</h1>
+<p>নাঙ্গলকোট, কুমিল্লা</p>
+<button onclick="changeLanguage()">English / বাংলা</button>
+</header>
+
+<nav>
+<a href="#home">হোম</a>
+<a href="#about">পরিচিতি</a>
+<a href="#teachers">শিক্ষক</a>
+<a href="#notice">নোটিশ</a>
+<a href="#gallery">গ্যালারি</a>
+<a href="#contact">যোগাযোগ</a>
+</nav>
+
+<div class="hero" id="home">
+<img id="banner" src="school-placeholder.svg" alt="বিদ্যালয়ের ছবি">
+<h2>স্বাগতম ইসলামপুর উচ্চ বিদ্যালয়ে</h2>
+</div>
+
+<div class="container">
+
+<section id="about" class="card">
+<h2>বিদ্যালয়ের পরিচিতি</h2>
+<p>ইসলামপুর উচ্চ বিদ্যালয় একটি বেসরকারি উচ্চ বিদ্যালয়।
+অবস্থান: নাঙ্গলকোট, কুমিল্লা।
+শিক্ষার মান উন্নয়ন ও শিক্ষার্থীদের সুন্দর ভবিষ্যৎ গড়াই আমাদের লক্ষ্য।</p>
+</section>
+
+<section id="teachers" class="card">
+<h2>শিক্ষক ও কর্মচারীবৃন্দ</h2>
+<p>শিক্ষকবৃন্দের তথ্য শিগগিরই প্রকাশ করা হবে।</p>
+</section>
+
+<section id="notice" class="card">
+<h2>নোটিশ বোর্ড</h2>
+<div id="notices">
+<p>বর্তমানে কোনো নোটিশ নেই।</p>
+</div>
+</section>
+
+<section id="gallery" class="card">
+<h2>ছবি গ্যালারি</h2>
+<div class="gallery" id="photos"></div>
+</section>
+
+<section id="contact" class="card">
+<h2>যোগাযোগ</h2>
+<p>ইসলামপুর উচ্চ বিদ্যালয়</p>
+<p>নাঙ্গলকোট, কুমিল্লা, বাংলাদেশ</p>
+</section>
+
+</div>
+
+<footer>
+<p>© ২০২৬ ইসলামপুর উচ্চ বিদ্যালয়</p>
+<p>সকল স্বত্ব সংরক্ষিত</p>
+</footer>
+
+<script>
+let english=false;
+
+function changeLanguage(){
+ english=!english;
+ document.getElementById("schoolName").innerText=
+ english?"Islampur High School":"ইসলামপুর উচ্চ বিদ্যালয়";
+}
+
+function loadData(){
+ let notice=JSON.parse(localStorage.getItem("schoolNotices")||"[]");
+ let photos=JSON.parse(localStorage.getItem("schoolPhotos")||"[]");
+
+ document.getElementById("notices").innerHTML=
+ notice.length?notice.map(n=>`<div class="notice"><b>${n.title}</b><p>${n.text}</p></div>`).join(""):"<p>বর্তমানে কোনো নোটিশ নেই।</p>";
+
+ document.getElementById("photos").innerHTML=
+ photos.map(p=>`<img src="${p}" alt="বিদ্যালয়ের ছবি">`).join("");
+
+ let logo=localStorage.getItem("schoolLogo");
+ let banner=localStorage.getItem("schoolBanner");
+
+ if(logo)document.getElementById("logo").src=logo;
+ if(banner)document.getElementById("banner").src=banner;
+}
+
+loadData();
+</script>
+
+</body>
+</html>
